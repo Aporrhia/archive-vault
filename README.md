@@ -122,6 +122,34 @@ Run tests:
 cargo test
 ```
 
+### Desktop application
+
+The desktop application and CLI use the same vault configuration and derivation code. To build
+the app, install the [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/) for your
+operating system, then install the Tauri CLI:
+
+```bash
+cargo install tauri-cli --version "^2" --locked
+cd desktop
+cargo tauri build
+```
+
+The resulting application and platform packages are placed under `desktop/target/release/`.
+For development, run `cargo run --manifest-path desktop/Cargo.toml` from the repository root.
+The interface is bundled locally and does not require Node.js.
+
+Open the application, initialize a vault if needed, and back up the configuration file shown in
+the window. Enter an archive identifier or use **Select file** to use a file's name (including
+its extension), then enter the master secret to derive a password. The file's contents are not
+read. Use **Select** to copy the password and **Clear password** when finished.
+
+Identifiers are case-sensitive: keep the exact identifier even if the file is renamed. Files
+with the same name produce the same identifier. The CLI remains available.
+
+The master secret is cleared from the input and the Rust secret buffer is zeroized after use.
+The webview and operating system may retain copies of secrets or derived passwords; clearing
+the fields cannot guarantee those copies are erased. Clipboard contents may also persist.
+
 ## Usage
 
 The planned command interface is:

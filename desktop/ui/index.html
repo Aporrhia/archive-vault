@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archive Vault</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="masthead">
+      <span class="brand">Archive Vault</span>
+    </header>
+
+    <div class="workspace">
+      <aside class="vault-panel" aria-labelledby="vault-title">
+        <div class="vault-heading">
+          <h2 id="vault-title">Your vault</h2>
+          <span id="status-badge" class="status">Checking</span>
+        </div>
+        <p id="vault-description" class="vault-description">Checking your vault configuration...</p>
+
+        <div class="vault-details">
+          <div class="details">
+            <span>Configuration file</span>
+            <code id="config-path">—</code>
+          </div>
+          <div id="fingerprint-row" class="details" hidden>
+            <span>Salt fingerprint</span>
+            <code id="fingerprint"></code>
+          </div>
+          <div class="details">
+            <span>Version</span>
+            <code id="version">—</code>
+          </div>
+        </div>
+        <button id="initialize" class="secondary" type="button" hidden>Initialize vault</button>
+        <button id="retry" class="secondary" type="button" hidden>Retry</button>
+
+        <div class="backup-note">
+          <h3>Back up your vault</h3>
+          <p>Keep your configuration file, master secret, and exact archive identifiers somewhere safe. All three are needed for recovery.</p>
+        </div>
+      </aside>
+
+      <section class="desk" aria-labelledby="derive-title">
+        <div class="desk-heading">
+          <h1 id="derive-title">Derive a password</h1>
+          <p class="introduction">Use your master secret and an archive identifier to make a unique password.</p>
+        </div>
+
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+
+        <form id="derive-form">
+          <div class="field">
+            <div class="field-content">
+              <label for="identifier">Archive identifier</label>
+              <p class="field-hint" id="identifier-hint">Select a file to use its name, or enter an identifier. It is case-sensitive.</p>
+              <div class="identifier-entry">
+                <input id="identifier" name="identifier" type="text" placeholder="e.g. family-photos-2026" autocomplete="off" spellcheck="false" aria-describedby="identifier-hint" required>
+                <button id="select-file" class="secondary" type="button">Select file</button>
+                <input id="archive-file" type="file" tabindex="-1" hidden>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-content">
+              <label for="secret">Master secret</label>
+              <p class="field-hint" id="secret-hint">At least 32 bytes; use 6–7 randomly generated words.</p>
+              <input id="secret" name="secret" type="password" placeholder="Enter your master secret" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="secret-hint" required>
+            </div>
+          </div>
+          <div class="form-actions">
+            <p>Your secret is not saved or sent online.</p>
+            <button id="derive" class="primary" type="submit" disabled>Derive password</button>
+          </div>
+        </form>
+
+        <div id="result" class="result" hidden>
+          <div class="result-header">
+            <label for="password">Derived password</label>
+            <button id="clear" class="text-button" type="button">Clear</button>
+          </div>
+          <div class="result-line">
+            <input id="password" type="text" readonly spellcheck="false" autocomplete="off" aria-describedby="password-hint">
+            <button id="select" type="button" class="secondary">Select</button>
+          </div>
+          <p class="field-hint" id="password-hint">Select and copy the password, then clear it when finished.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

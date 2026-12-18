@@ -4,6 +4,8 @@
 # ==========================================
 
 /target/
+/desktop/target/
+/desktop/gen/
 **/*.rs.bk
 *.pdb
 
