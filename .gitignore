@@ -1,1 +1,98 @@
-/target
+
+# ==========================================
+# Rust build artifacts
+# ==========================================
+
+/target/
+**/*.rs.bk
+*.pdb
+
+# Keep Cargo.lock committed for reproducible builds.
+# Cargo.lock
+
+# ==========================================
+# IDEs and editors
+# ==========================================
+
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ==========================================
+# Environment variables and secrets
+# ==========================================
+
+.env
+.env.*
+!.env.example
+
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+
+# ==========================================
+# Archive Vault local configuration
+# ==========================================
+
+vault.toml
+vault.local.toml
+*.vault.local.toml
+
+# Local application data and development vaults
+.archive-vault/
+.archive-vault-local/
+archive-vault-data/
+
+# ==========================================
+# Test data and generated archives
+# ==========================================
+
+/test-data/
+/test-archives/
+/output/
+/examples/
+
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+*.tar.xz
+*.txz
+*.tar.bz2
+*.tbz2
+
+# ==========================================
+# Logs and temporary files
+# ==========================================
+
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.old
+
+# ==========================================
+# OS-specific files
+# ==========================================
+
+Thumbs.db
+Desktop.ini
+.AppleDouble
+.LSOverride
+
+# ==========================================
+# Coverage and profiling
+# ==========================================
+
+/coverage/
+*.profraw
+*.profdata

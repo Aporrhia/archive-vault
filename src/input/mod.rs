@@ -1,2 +1,2 @@
-pub mod secret;
 pub mod identifier;
+pub mod secret;
